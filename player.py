@@ -3,11 +3,18 @@ from circleshape import CircleShape
 from constants import PLAYER_RADIUS
 from constants import LINE_WIDTH
 from constants import TURN_SPEED
+from constants import SPEED
 
 class Player(CircleShape):
     def __init__(self, x, y):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0
+
+    def move(self, dt):
+        unit_vector = pygame.Vector2(0, 1)
+        rotated_vector = unit_vector.rotate(self.rotation)
+        rotated_with_speed_vector = rotated_vector * SPEED * dt
+        self.position += rotated_with_speed_vector
 
     def rotate(self, dt):
         self.rotation += TURN_SPEED * dt
@@ -19,6 +26,10 @@ class Player(CircleShape):
             self.rotate(dt * -1)
         if keys[pygame.K_d]:
             self.rotate(dt)
+        if keys[pygame.K_w]:
+            self.move(dt)
+        if keys[pygame.K_s]:
+            self.move(dt * -1)
 
     def triangle(self):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
