@@ -1,6 +1,7 @@
 import pygame
+import sys
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
-from logger import log_state
+from logger import log_state, log_event
 from player import Player
 from asteroids import Asteroid
 from asteroidfield import AsteroidField
@@ -36,6 +37,13 @@ def main():
         for item in drawable:
             item.draw(screen)
 
+        # detects collision
+        for asteroid in asteroids:
+            if asteroid.collides_with(Player1):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+        
         pygame.display.flip()
         Clock.tick(60)
         dt = Clock.tick(60) / 1000
