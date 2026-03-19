@@ -7,6 +7,7 @@ class Player(CircleShape):
     def __init__(self, x, y):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0
+        self.cooldown = 0
 
     def move(self, dt):
         unit_vector = pygame.Vector2(0, 1)
@@ -20,6 +21,7 @@ class Player(CircleShape):
     # keys
     def update(self, dt):
         keys = pygame.key.get_pressed()
+        self.cooldown -= dt
 
         if keys[pygame.K_a]:
             self.rotate(dt * -1)
@@ -31,7 +33,9 @@ class Player(CircleShape):
             self.move(dt * -1)
 
         if keys[pygame.K_SPACE]:
-            self.shoot()
+            if self.cooldown < 0:
+                self.shoot()
+                self.cooldown = SHOOT_COOLDOWN
 
     def shoot(self):
         Bullet = Shot(self.position.x, self.position.y, SHOT_RADIUS)
