@@ -32,6 +32,7 @@ def main():
 
     Field = AsteroidField()
     Player1 = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    Test_Asteroid = Asteroid(SCREEN_WIDTH/4, SCREEN_HEIGHT/4, 80)
 
     # main game loop
     while True:
@@ -55,7 +56,7 @@ def main():
             for shot in shots:
                 if asteroid.collides_with(shot):
                     log_event("asteroid_shot")
-                    asteroid.kill()
+                    asteroid.split()
                     shot.kill()
 
         
